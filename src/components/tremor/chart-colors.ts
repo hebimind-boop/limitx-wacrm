@@ -44,6 +44,12 @@ export const chartColors = {
     fill: "fill-muted-foreground",
     text: "text-muted-foreground",
   },
+  white: {
+    bg: "bg-foreground",
+    stroke: "stroke-foreground",
+    fill: "fill-foreground",
+    text: "text-foreground",
+  },
   cyan: {
     bg: "bg-cyan-500",
     stroke: "stroke-cyan-500",

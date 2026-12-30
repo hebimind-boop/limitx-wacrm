@@ -187,16 +187,16 @@ export function groupNodeTypesByCategory(
 // ============================================================
 
 const NODE_HUE: Record<NodeType, { l: number; c: number; h: number }> = {
-  start: { l: 0.62, c: 0.13, h: 162 }, // emerald — the start, echoes WhatsApp green
-  send_message: { l: 0.6, c: 0.18, h: 293 }, // violet — the workhorse
-  send_buttons: { l: 0.62, c: 0.16, h: 254 }, // cobalt
-  send_list: { l: 0.62, c: 0.15, h: 277 }, // indigo
-  send_media: { l: 0.65, c: 0.12, h: 210 }, // sky
-  collect_input: { l: 0.65, c: 0.1, h: 185 }, // teal — capture
-  condition: { l: 0.72, c: 0.15, h: 65 }, // amber — a fork in the road
-  set_tag: { l: 0.65, c: 0.15, h: 350 }, // pink
-  handoff: { l: 0.65, c: 0.17, h: 16 }, // rose — hands off
-  end: { l: 0.55, c: 0.01, h: 260 }, // neutral grey — terminal
+  start: { l: 0.65, c: 0.12, h: 155 }, // subtle emerald — entry
+  send_message: { l: 0.85, c: 0, h: 0 }, // monochrome light
+  send_buttons: { l: 0.78, c: 0, h: 0 }, // monochrome zinc
+  send_list: { l: 0.74, c: 0, h: 0 }, // monochrome zinc
+  send_media: { l: 0.72, c: 0, h: 0 }, // monochrome zinc
+  collect_input: { l: 0.8, c: 0, h: 0 }, // monochrome silver
+  condition: { l: 0.78, c: 0.12, h: 85 }, // subtle amber — fork
+  set_tag: { l: 0.7, c: 0, h: 0 }, // monochrome zinc
+  handoff: { l: 0.66, c: 0.15, h: 20 }, // subtle rose — handoff
+  end: { l: 0.55, c: 0, h: 0 }, // neutral grey — terminal
 };
 
 export interface NodeColors {
@@ -206,7 +206,7 @@ export interface NodeColors {
   soft: string;
   /** ~45% tint — hover border / focus ring. */
   ring: string;
-  /** Hue for the uppercase type label, kept readable in BOTH modes. */
+  /** Hue for the uppercase type label, kept readable on OLED dark. */
   text: string;
 }
 
@@ -217,12 +217,7 @@ export function nodeColors(type: NodeType): NodeColors {
     solid,
     soft: `oklch(${t.l} ${t.c} ${t.h} / 0.14)`,
     ring: `oklch(${t.l} ${t.c} ${t.h} / 0.45)`,
-    // Blend the hue toward the live --foreground token so the label
-    // holds contrast in BOTH modes: in dark mode --foreground is
-    // near-white (the label lightens to read on the dark card), in
-    // light mode it's near-black (the label darkens to read on the
-    // white card). The old fixed-light value only worked on dark.
-    text: `color-mix(in oklch, ${solid}, var(--foreground) 38%)`,
+    text: `color-mix(in oklab, ${solid}, var(--foreground) 38%)`,
   };
 }
 
